@@ -1,0 +1,29 @@
+services:
+  pi-mlflow-sync:
+    build: .
+    container_name: pi-mlflow-sync
+    restart: unless-stopped
+    environment:
+      MLFLOW_TRACKING_URI: http://172.17.0.1:5000
+      MLFLOW_EXPERIMENT: pi
+      PI_SESSION_DIR: /pi-sessions
+      STATE_FILE: /state/synced.json
+      POLL_SECONDS: 30
+      STABLE_SECONDS: 60
+    volumes:
+      - /Users/nguyenhuynh/.pi/agent/sessions:/pi-sessions:ro
+      - ./state:/state
+  question-mlflow-sync:
+    build: .
+    container_name: q-mlflow-sync
+    restart: unless-stopped
+    environment:
+      MLFLOW_TRACKING_URI: http://172.17.0.1:5000
+      MLFLOW_EXPERIMENT: q
+      PI_SESSION_DIR: /pi-sessions
+      STATE_FILE: /state/synced.json
+      POLL_SECONDS: 30
+      STABLE_SECONDS: 60
+    volumes:
+      - /Users/nguyenhuynh/.q/sessions:/pi-sessions:ro
+      - ./q_state:/state
